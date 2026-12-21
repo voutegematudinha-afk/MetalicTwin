@@ -1,0 +1,56 @@
+{
+  "name": "metaltrack-desktop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "desktop:dev": "concurrently --kill-others-on-fail \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "desktop:build": "npm run build && electron-builder --win nsis --x64",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "occt-import-js": "^0.0.23",
+    "pdfjs-dist": "^6.5.438",
+    "three": "^0.187.0",
+    "vite": "^8.4.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.metaltrack.desktop",
+    "productName": "MetalTrack",
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MetalTrack-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MetalTrack"
+    }
+  }
+}
